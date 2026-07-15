@@ -64,6 +64,12 @@ python -m uvicorn server.main:app --host 0.0.0.0 --port 8000
 输入示例：`examples/test.jpg`  
 输出示例：`result/test_result.jpg`
 
+### 推理结果预览
+
+以下图片为仓库内置的离线推理可视化结果：
+
+![RK3576 + RK1820 offline inference result](result/test_result.jpg)
+
 ## License
 
 MIT License（见 `LICENSE`）。
