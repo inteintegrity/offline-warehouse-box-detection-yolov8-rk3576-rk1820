@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.so
+*.egg-info/
+
+# Virtual env
+.venv/
+venv/
+rknn3_env/
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Runtime outputs
+server/static/result/*
+!server/static/result/.gitkeep
+result/*
+!result/test_result.jpg

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+
+<html>
+
+
+<head>
+
+<title>
+Warehouse Box Detection
+</title>
+
+
+<style>
+
+body{
+
+font-family:Arial;
+
+text-align:center;
+
+}
+
+
+img{
+
+max-width:800px;
+
+margin-top:20px;
+
+}
+
+
+button{
+
+font-size:20px;
+
+padding:10px 30px;
+
+}
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+<h1>
+RK1820 YOLOv8 Warehouse Box Detection
+</h1>
+
+
+<input 
+type="file"
+id="file"
+>
+
+
+<br><br>
+
+
+<button onclick="upload()">
+Detect
+</button>
+
+
+<h2 id="count"></h2>
+
+
+<img id="result">
+
+
+
+<script>
+
+
+async function upload(){
+
+
+let file=document
+.getElementById("file")
+.files[0];
+
+
+let form=new FormData();
+
+
+form.append(
+"file",
+file
+);
+
+
+
+let r=await fetch(
+"/detect",
+{
+method:"POST",
+body:form
+}
+);
+
+
+
+let data=await r.json();
+
+
+
+document
+.getElementById("count")
+.innerHTML=
+"Box Count: "
++
+data.count;
+
+
+
+document
+.getElementById("result")
+.src=
+data.image;
+
+
+
+}
+
+
+</script>
+
+
+
+</body>
+
+</html>
